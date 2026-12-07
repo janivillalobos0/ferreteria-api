@@ -1,4 +1,5 @@
 const { Router } = require('express');
+const { verificarToken, autorizarRoles } = require('../middlewares/auth.middleware');
 const {
   obtenerFacturas,
   obtenerFacturaPorId,
@@ -8,9 +9,9 @@ const {
 
 const router = Router();
 
-router.get('/', obtenerFacturas);
-router.get('/:id', obtenerFacturaPorId);
-router.post('/', crearFactura);
-router.delete('/:id', eliminarFactura);
+router.get('/', verificarToken, autorizarRoles('admin', 'vendedor'), obtenerFacturas);
+router.get('/:id', verificarToken, autorizarRoles('admin', 'vendedor'), obtenerFacturaPorId);
+router.post('/', verificarToken, autorizarRoles('admin', 'vendedor'), crearFactura);
+router.delete('/:id', verificarToken, autorizarRoles('admin'), eliminarFactura);
 
 module.exports = router;
